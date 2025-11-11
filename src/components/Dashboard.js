@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import '../styles/Dashboard.css';
+import VacationRequestDialog from './VacationRequestDialog';
 
 const Dashboard = ({ user, onLogout }) => {
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
   // Datos hardcoded de solicitudes de vacaciones
-  const vacationRequests = [
+  const [vacationRequests, setVacationRequests] = useState([
     {
       id: 1,
       employeeName: 'Juan Pérez',
@@ -31,7 +34,20 @@ const Dashboard = ({ user, onLogout }) => {
       status: 'rejected',
       reason: 'Asuntos personales'
     }
-  ];
+  ]);
+
+  const handleNewRequest = (newRequest) => {
+    setVacationRequests([newRequest, ...vacationRequests]);
+  };
+
+  const formatDate = (dateString) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('es-ES', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    });
+  };
 
   const getStatusBadge = (status) => {
     const statusConfig = {
@@ -110,8 +126,8 @@ const Dashboard = ({ user, onLogout }) => {
                 {vacationRequests.map(request => (
                   <tr key={request.id}>
                     <td>{request.employeeName}</td>
-                    <td>{request.startDate}</td>
-                    <td>{request.endDate}</td>
+                    <td>{formatDate(request.startDate)}</td>
+                    <td>{formatDate(request.endDate)}</td>
                     <td>{request.days}</td>
                     <td>{request.reason}</td>
                     <td>{getStatusBadge(request.status)}</td>
@@ -137,12 +153,22 @@ const Dashboard = ({ user, onLogout }) => {
 
         {user.role === 'employee' && (
           <div className="new-request-section">
-            <button className="btn-new-request">
+            <button
+              className="btn-new-request"
+              onClick={() => setIsDialogOpen(true)}
+            >
               + Nueva Solicitud de Vacaciones
             </button>
           </div>
         )}
       </div>
+
+      <VacationRequestDialog
+        isOpen={isDialogOpen}
+        onClose={() => setIsDialogOpen(false)}
+        onSubmit={handleNewRequest}
+        user={user}
+      />
     </div>
   );
 };
