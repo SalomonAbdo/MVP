@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import '../styles/Dashboard.css';
 import VacationRequestDialog from './VacationRequestDialog';
 import VacationApprovalDocument from './VacationApprovalDocument';
@@ -34,200 +34,25 @@ const Dashboard = ({ user, onLogout }) => {
     reason: ''
   });
 
-  // Datos hardcoded de solicitudes de vacaciones
-  const [vacationRequests, setVacationRequests] = useState([
-    // Solicitudes de Operaciones
-    {
-      id: 1,
-      employeeName: 'Juan Pérez',
-      employeeId: 5,
-      department: 'Operaciones',
-      position: 'Colaborador',
-      startDate: '2025-12-01',
-      endDate: '2025-12-15',
-      days: 14,
-      status: 'pending',
-      reason: 'Vacaciones de fin de año',
-      vacationType: 'Vacaciones Anuales',
-      requestedBy: 'employee',
-      createdAt: '2025-11-10T10:30:00',
-      history: [
-        { action: 'created', date: '2025-11-10T10:30:00', by: 'Juan Pérez', role: 'Colaborador' }
-      ]
-    },
-    {
-      id: 2,
-      employeeName: 'Carlos López',
-      employeeId: 6,
-      department: 'Operaciones',
-      position: 'Colaborador',
-      startDate: '2025-12-10',
-      endDate: '2025-12-12',
-      days: 3,
-      status: 'rejected',
-      reason: 'Asuntos personales',
-      vacationType: 'Vacaciones Anuales',
-      requestedBy: 'employee',
-      createdAt: '2025-11-08T11:45:00',
-      rejectedBy: 'Roberto Sánchez',
-      rejectedAt: '2025-11-09T16:30:00',
-      rejectionReason: 'Periodo de alta demanda operacional. Se sugiere reprogramar para diciembre.',
-      history: [
-        { action: 'created', date: '2025-11-08T11:45:00', by: 'Carlos López', role: 'Colaborador' },
-        { action: 'rejected', date: '2025-11-09T16:30:00', by: 'Roberto Sánchez', role: 'Jefe de Operaciones', comment: 'Periodo de alta demanda operacional. Se sugiere reprogramar para diciembre.' }
-      ]
-    },
-    {
-      id: 3,
-      employeeName: 'Carlos López',
-      employeeId: 6,
-      department: 'Operaciones',
-      position: 'Colaborador',
-      startDate: '2025-11-25',
-      endDate: '2025-11-27',
-      days: 3,
-      status: 'approved',
-      reason: 'Viaje familiar por Acción de Gracias',
-      vacationType: 'Días Personales',
-      requestedBy: 'employee',
-      createdAt: '2025-11-01T08:20:00',
-      approvedBy: 'Roberto Sánchez',
-      approvedAt: '2025-11-02T10:15:00',
-      history: [
-        { action: 'created', date: '2025-11-01T08:20:00', by: 'Carlos López', role: 'Colaborador' },
-        { action: 'approved', date: '2025-11-02T10:15:00', by: 'Roberto Sánchez', role: 'Jefe de Operaciones' }
-      ]
-    },
+  // Estado de solicitudes de vacaciones con persistencia en localStorage
+  const [vacationRequests, setVacationRequests] = useState(() => {
+    // Cargar solicitudes guardadas en localStorage al iniciar
+    const savedRequests = localStorage.getItem('vacationRequests');
+    return savedRequests ? JSON.parse(savedRequests) : [];
+  });
 
-    // Solicitudes de Ventas
-    {
-      id: 4,
-      employeeName: 'Ana Martínez',
-      employeeId: 7,
-      department: 'Ventas',
-      position: 'Colaboradora',
-      startDate: '2025-11-20',
-      endDate: '2025-11-25',
-      days: 5,
-      status: 'approved',
-      reason: 'Viaje familiar',
-      vacationType: 'Días Personales',
-      requestedBy: 'employee',
-      createdAt: '2025-11-05T09:15:00',
-      approvedBy: 'Laura Ramírez',
-      approvedAt: '2025-11-06T14:20:00',
-      history: [
-        { action: 'created', date: '2025-11-05T09:15:00', by: 'Ana Martínez', role: 'Colaboradora' },
-        { action: 'approved', date: '2025-11-06T14:20:00', by: 'Laura Ramírez', role: 'Jefe de Ventas' }
-      ]
-    },
-    {
-      id: 5,
-      employeeName: 'Pedro García',
-      employeeId: 8,
-      department: 'Ventas',
-      position: 'Colaborador',
-      startDate: '2025-12-20',
-      endDate: '2025-12-31',
-      days: 11,
-      status: 'pending',
-      reason: 'Vacaciones de fin de año con familia',
-      vacationType: 'Vacaciones Anuales',
-      requestedBy: 'employee',
-      createdAt: '2025-11-15T14:30:00',
-      history: [
-        { action: 'created', date: '2025-11-15T14:30:00', by: 'Pedro García', role: 'Colaborador' }
-      ]
-    },
-    {
-      id: 6,
-      employeeName: 'Ana Martínez',
-      employeeId: 7,
-      department: 'Ventas',
-      position: 'Colaboradora',
-      startDate: '2026-01-10',
-      endDate: '2026-01-12',
-      days: 3,
-      status: 'pending',
-      reason: 'Asuntos médicos',
-      vacationType: 'Días Personales',
-      requestedBy: 'employee',
-      createdAt: '2025-11-18T10:00:00',
-      history: [
-        { action: 'created', date: '2025-11-18T10:00:00', by: 'Ana Martínez', role: 'Colaboradora' }
-      ]
-    },
-
-    // Solicitudes de Tecnología
-    {
-      id: 7,
-      employeeName: 'Lucía Torres',
-      employeeId: 9,
-      department: 'Tecnología',
-      position: 'Desarrolladora',
-      startDate: '2025-12-23',
-      endDate: '2026-01-02',
-      days: 10,
-      status: 'pending',
-      reason: 'Vacaciones de Navidad y Año Nuevo',
-      vacationType: 'Vacaciones Anuales',
-      requestedBy: 'employee',
-      createdAt: '2025-11-12T09:00:00',
-      history: [
-        { action: 'created', date: '2025-11-12T09:00:00', by: 'Lucía Torres', role: 'Desarrolladora' }
-      ]
-    },
-    {
-      id: 8,
-      employeeName: 'Miguel Silva',
-      employeeId: 10,
-      department: 'Tecnología',
-      position: 'Desarrollador',
-      startDate: '2025-11-22',
-      endDate: '2025-11-24',
-      days: 3,
-      status: 'approved',
-      reason: 'Compensación de horas extras',
-      vacationType: 'Compensación de Horas Extras',
-      requestedBy: 'employee',
-      createdAt: '2025-11-08T16:45:00',
-      approvedBy: 'Carlos Mendoza',
-      approvedAt: '2025-11-09T09:30:00',
-      history: [
-        { action: 'created', date: '2025-11-08T16:45:00', by: 'Miguel Silva', role: 'Desarrollador' },
-        { action: 'approved', date: '2025-11-09T09:30:00', by: 'Carlos Mendoza', role: 'Jefe de IT' }
-      ]
-    },
-    {
-      id: 9,
-      employeeName: 'Lucía Torres',
-      employeeId: 9,
-      department: 'Tecnología',
-      position: 'Desarrolladora',
-      startDate: '2025-11-28',
-      endDate: '2025-11-29',
-      days: 2,
-      status: 'cancelled',
-      reason: 'Asuntos personales',
-      vacationType: 'Días Personales',
-      requestedBy: 'employee',
-      createdAt: '2025-11-10T11:20:00',
-      cancelledBy: 'Lucía Torres',
-      cancelledAt: '2025-11-14T15:30:00',
-      history: [
-        { action: 'created', date: '2025-11-10T11:20:00', by: 'Lucía Torres', role: 'Desarrolladora' },
-        { action: 'cancelled', date: '2025-11-14T15:30:00', by: 'Lucía Torres', role: 'Desarrolladora' }
-      ]
-    }
-  ]);
+  // Sincronizar con localStorage cada vez que cambien las solicitudes
+  useEffect(() => {
+    localStorage.setItem('vacationRequests', JSON.stringify(vacationRequests));
+  }, [vacationRequests]);
 
   const [editingRequest, setEditingRequest] = useState(null);
 
   // Filtrar solicitudes según el rol del usuario
   const getFilteredRequests = () => {
     if (user.role === 'employee') {
-      // Los empleados solo ven sus propias solicitudes
-      return vacationRequests.filter(req => req.employeeName === user.name);
+      // Los empleados solo ven sus propias solicitudes usando employeeId para mayor precisión
+      return vacationRequests.filter(req => req.employeeId === user.id);
     } else if (user.role === 'manager') {
       // Los jefes solo ven las solicitudes de su departamento
       return vacationRequests.filter(req => req.department === user.department);
@@ -244,6 +69,7 @@ const Dashboard = ({ user, onLogout }) => {
     const requestWithDetails = {
       ...newRequest,
       employeeId: user.id,
+      employeeName: user.name,
       department: user.department,
       position: user.position,
       requestedBy: user.role,
@@ -258,6 +84,55 @@ const Dashboard = ({ user, onLogout }) => {
       ]
     };
     setVacationRequests([requestWithDetails, ...vacationRequests]);
+
+    // Mostrar modal de confirmación de creación
+    setModalState({
+      isOpen: true,
+      type: 'success',
+      title: 'Solicitud Creada Exitosamente',
+      content: (
+        <div>
+          <div className="modal-info-section">
+            <div className="modal-info-row">
+              <span className="modal-info-icon">📋</span>
+              <div className="modal-info-content">
+                <div className="modal-info-label">Tipo de vacación</div>
+                <div className="modal-info-value">{newRequest.vacationType}</div>
+              </div>
+            </div>
+            <div className="modal-info-row">
+              <span className="modal-info-icon">📅</span>
+              <div className="modal-info-content">
+                <div className="modal-info-label">Período solicitado</div>
+                <div className="modal-info-value">{formatDate(newRequest.startDate)} - {formatDate(newRequest.endDate)}</div>
+              </div>
+            </div>
+            <div className="modal-info-row">
+              <span className="modal-info-icon">⏰</span>
+              <div className="modal-info-content">
+                <div className="modal-info-label">Total de días</div>
+                <div className="modal-info-value">{newRequest.days} días</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="modal-divider"></div>
+
+          <div className="modal-highlight-box success">
+            <div className="modal-highlight-text">
+              ✅ Su solicitud ha sido enviada y está pendiente de aprobación por su jefe de departamento.
+            </div>
+          </div>
+
+          <div className="modal-highlight-box info">
+            <div className="modal-highlight-text">
+              💡 Recibirá una notificación cuando su solicitud sea revisada. Podrá ver el documento de aprobación o el motivo del rechazo en esta misma pantalla.
+            </div>
+          </div>
+        </div>
+      ),
+      actions: null
+    });
   };
 
   const handleUpdateRequest = (updatedRequest) => {

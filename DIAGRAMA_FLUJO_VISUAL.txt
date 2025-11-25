@@ -1,0 +1,378 @@
+# 📊 DIAGRAMA DE FLUJO - SISTEMA DE VACACIONES
+
+```
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                    FLUJO COMPLETO DE VACACIONES                            ║
+║                          Sistema MVP v1.0                                  ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                        PASO 1: EMPLEADO CREA SOLICITUD                   │
+└─────────────────────────────────────────────────────────────────────────┘
+
+    👤 EMPLEADO (Juan Pérez - Operaciones)
+    │
+    │  Login: juan.perez@empresa.com
+    │  Password: empleado123
+    │
+    ├──► Ve su Dashboard personal
+    │    └─ Solo sus propias solicitudes
+    │    └─ Estadísticas personales
+    │
+    ├──► Clic en "➕ Nueva Solicitud"
+    │
+    ├──► Llena formulario:
+    │    ┌─────────────────────────────┐
+    │    │ Tipo: Vacaciones Anuales    │
+    │    │ Inicio: 2025-12-01          │
+    │    │ Fin: 2025-12-10             │
+    │    │ Días: 10 (automático)       │
+    │    │ Motivo: Fin de año          │
+    │    └─────────────────────────────┘
+    │
+    ├──► Clic en "Enviar Solicitud"
+    │
+    └──► ✅ Modal de Confirmación
+         "Su solicitud ha sido enviada"
+
+    💾 DATOS GUARDADOS:
+    ┌────────────────────────────────────┐
+    │ ID: 101                            │
+    │ Empleado: Juan Pérez (ID: 5)      │
+    │ Departamento: Operaciones          │
+    │ Status: pending ⏳                 │
+    │ Creado: 2025-11-25 10:30          │
+    └────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    PASO 2A: JEFE VE Y APRUEBA                            │
+└─────────────────────────────────────────────────────────────────────────┘
+
+    👨‍💼 JEFE (Roberto Sánchez - Jefe de Operaciones)
+    │
+    │  Login: jefe.operaciones@empresa.com
+    │  Password: manager123
+    │
+    ├──► Ve Dashboard del Departamento
+    │    └─ Solo solicitudes de Operaciones
+    │    └─ Estadísticas del departamento
+    │
+    ├──► Ve en la tabla:
+    │    ┌────────────────────────────────────────┐
+    │    │ 👤 Juan Pérez                         │
+    │    │ 📅 01/12/25 - 10/12/25                │
+    │    │ ⏰ 10 días                             │
+    │    │ ⏳ Pendiente                          │
+    │    │ [✓ Aprobar] [✗ Rechazar]             │
+    │    └────────────────────────────────────────┘
+    │
+    ├──► Clic en "✓ Aprobar"
+    │
+    ├──► Modal de Confirmación:
+    │    ┌────────────────────────────────────┐
+    │    │ ¿Aprobar solicitud de vacaciones?  │
+    │    │                                    │
+    │    │ Empleado: Juan Pérez               │
+    │    │ Período: 01/12 - 10/12            │
+    │    │ Días: 10                           │
+    │    │                                    │
+    │    │ [Cancelar] [✓ Confirmar]          │
+    │    └────────────────────────────────────┘
+    │
+    ├──► Clic en "✓ Confirmar"
+    │
+    └──► ✅ Modal de Éxito
+         "Solicitud Aprobada Exitosamente"
+         "El empleado ha sido notificado"
+
+    💾 DATOS ACTUALIZADOS:
+    ┌────────────────────────────────────┐
+    │ Status: approved ✓                 │
+    │ Aprobado por: Roberto Sánchez      │
+    │ Fecha aprobación: 2025-11-25 11:15│
+    │ Documento: Generado                │
+    └────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                PASO 3: EMPLEADO VE APROBACIÓN Y DOCUMENTO                │
+└─────────────────────────────────────────────────────────────────────────┘
+
+    👤 EMPLEADO (Juan Pérez)
+    │
+    │  Vuelve a iniciar sesión
+    │
+    ├──► Ve en la tabla:
+    │    ┌────────────────────────────────────────┐
+    │    │ 📅 01/12/25 - 10/12/25                │
+    │    │ ⏰ 10 días                             │
+    │    │ ✓ Aprobado ✅                         │
+    │    │ [📄 Ver Documento]                    │
+    │    └────────────────────────────────────────┘
+    │
+    ├──► Clic en "📄 Ver Documento"
+    │
+    └──► 📄 Se abre Documento de Aprobación
+         ┌──────────────────────────────────────┐
+         │  🏢 EMPRESA XYZ                      │
+         │  DOCUMENTO DE APROBACIÓN DE          │
+         │  VACACIONES                          │
+         │                                      │
+         │  Empleado: Juan Pérez                │
+         │  Departamento: Operaciones           │
+         │  Período: 01/12/25 - 10/12/25       │
+         │  Días aprobados: 10                  │
+         │                                      │
+         │  Aprobado por: Roberto Sánchez       │
+         │  Fecha: 25 de noviembre de 2025     │
+         │                                      │
+         │  _________________                   │
+         │  Firma del Jefe                      │
+         │                                      │
+         │  [🖨️ Imprimir Documento]            │
+         └──────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    PASO 2B: JEFE RECHAZA (ALTERNATIVA)                   │
+└─────────────────────────────────────────────────────────────────────────┘
+
+    👨‍💼 JEFE (Laura Ramírez - Jefe de Ventas)
+    │
+    ├──► Ve solicitud de Pedro García
+    │
+    ├──► Clic en "✗ Rechazar"
+    │
+    ├──► Modal de Rechazo:
+    │    ┌────────────────────────────────────┐
+    │    │ Rechazar Solicitud de Vacaciones   │
+    │    │                                    │
+    │    │ Empleado: Pedro García             │
+    │    │ Período: 28/11 - 30/11            │
+    │    │                                    │
+    │    │ 📝 Motivo del Rechazo *           │
+    │    │ ┌────────────────────────────┐   │
+    │    │ │ Período de alta demanda.   │   │
+    │    │ │ Por favor solicitar en     │   │
+    │    │ │ diciembre.                 │   │
+    │    │ └────────────────────────────┘   │
+    │    │ 43/500 caracteres                  │
+    │    │                                    │
+    │    │ [Cancelar] [✗ Rechazar]           │
+    │    └────────────────────────────────────┘
+    │
+    ├──► Clic en "✗ Rechazar"
+    │
+    └──► ✅ Modal de Confirmación
+         "Solicitud Rechazada"
+         "El empleado ha sido notificado"
+
+    💾 DATOS ACTUALIZADOS:
+    ┌────────────────────────────────────┐
+    │ Status: rejected ✗                 │
+    │ Rechazado por: Laura Ramírez       │
+    │ Fecha rechazo: 2025-11-25 11:20   │
+    │ Motivo: "Período de alta demanda..."│
+    └────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                PASO 3B: EMPLEADO VE RECHAZO Y MOTIVO                     │
+└─────────────────────────────────────────────────────────────────────────┘
+
+    👤 EMPLEADO (Pedro García)
+    │
+    ├──► Ve en la tabla:
+    │    ┌────────────────────────────────────────┐
+    │    │ 📅 28/11/25 - 30/11/25                │
+    │    │ ⏰ 3 días                              │
+    │    │ ✗ Rechazado ❌                        │
+    │    │ [ℹ️ Ver Motivo]                       │
+    │    └────────────────────────────────────────┘
+    │
+    ├──► Clic en "ℹ️ Ver Motivo"
+    │
+    └──► Modal de Detalles:
+         ┌────────────────────────────────────┐
+         │ Detalles de Solicitud Rechazada    │
+         │                                    │
+         │ 👤 Empleado: Pedro García          │
+         │ 🏢 Departamento: Ventas            │
+         │ 📅 Período: 28/11 - 30/11         │
+         │ ⏰ Días: 3                         │
+         │                                    │
+         │ ───────────────────────────────    │
+         │                                    │
+         │ 📝 Motivo Original:                │
+         │ "Asuntos personales urgentes"      │
+         │                                    │
+         │ ❌ Motivo del Rechazo:             │
+         │ "Período de alta demanda.          │
+         │  Por favor solicitar en diciembre."│
+         │                                    │
+         │ 👨‍💼 Rechazada por: Laura Ramírez   │
+         │ 🕐 Fecha: 25/11/2025 11:20        │
+         │                                    │
+         │ 💡 Puede crear una nueva solicitud │
+         │    considerando las observaciones  │
+         │                                    │
+         │ [Cerrar]                           │
+         └────────────────────────────────────┘
+
+
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                           MATRIZ DE PERMISOS                               ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────┬───────────────┬─────────────┬─────────────┬──────────────┐
+│    ROL       │  VE SOLICITUDES│   CREAR    │  APROBAR   │  RECHAZAR    │
+├──────────────┼───────────────┼─────────────┼─────────────┼──────────────┤
+│ Empleado     │ Solo las suyas│     ✅      │     ❌      │     ❌       │
+├──────────────┼───────────────┼─────────────┼─────────────┼──────────────┤
+│ Jefe Dpto    │ Su departamento│     ❌      │     ✅      │     ✅       │
+├──────────────┼───────────────┼─────────────┼─────────────┼──────────────┤
+│ RR.HH.       │ Todas         │     ❌      │     ✅      │     ✅       │
+└──────────────┴───────────────┴─────────────┴─────────────┴──────────────┘
+
+
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                         ESTADOS DE SOLICITUD                               ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+    ⏳ PENDIENTE
+    │
+    │  [Empleado puede: Editar, Cancelar]
+    │  [Jefe puede: Aprobar, Rechazar]
+    │
+    ├─────────┬─────────┐
+    │         │         │
+    ▼         ▼         ▼
+
+✓ APROBADO   ✗ RECHAZADO   ⊘ CANCELADO
+│            │             │
+│            │             │
+📄 Documento  ℹ️ Ver Motivo  (Sin acciones)
+disponible   y crear nueva
+
+
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                       ACCIONES POR ESTADO Y ROL                            ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ ESTADO: ⏳ PENDIENTE                                                     │
+├─────────────────────────────────────────────────────────────────────────┤
+│ EMPLEADO (dueño):                                                        │
+│   ✎ Modificar solicitud                                                 │
+│   ⊘ Cancelar solicitud                                                  │
+│                                                                          │
+│ JEFE (del departamento):                                                 │
+│   ✓ Aprobar solicitud                                                   │
+│   ✗ Rechazar solicitud (con motivo obligatorio)                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ ESTADO: ✓ APROBADO                                                      │
+├─────────────────────────────────────────────────────────────────────────┤
+│ EMPLEADO (dueño):                                                        │
+│   📄 Ver Documento de Aprobación                                        │
+│   🖨️ Imprimir Documento                                                 │
+│                                                                          │
+│ JEFE (del departamento):                                                 │
+│   📄 Ver Documento de Aprobación                                        │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ ESTADO: ✗ RECHAZADO                                                     │
+├─────────────────────────────────────────────────────────────────────────┤
+│ EMPLEADO (dueño):                                                        │
+│   ℹ️ Ver Motivo del Rechazo                                             │
+│   📝 Puede crear nueva solicitud ajustada                               │
+│                                                                          │
+│ JEFE (del departamento):                                                 │
+│   👁️ Ver detalles del rechazo                                           │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ ESTADO: ⊘ CANCELADO                                                     │
+├─────────────────────────────────────────────────────────────────────────┤
+│ TODOS:                                                                   │
+│   👁️ Solo visualización                                                 │
+│   (Sin acciones disponibles)                                            │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                           VISTA POR DEPARTAMENTO                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────┐    ┌──────────────────────┐    ┌──────────────────┐
+│   🏢 OPERACIONES     │    │   🏢 VENTAS          │    │   🏢 TECNOLOGÍA  │
+├──────────────────────┤    ├──────────────────────┤    ├──────────────────┤
+│ Jefe:                │    │ Jefe:                │    │ Jefe:            │
+│ Roberto Sánchez      │    │ Laura Ramírez        │    │ Carlos Mendoza   │
+│                      │    │                      │    │                  │
+│ Empleados:           │    │ Empleados:           │    │ Empleados:       │
+│ • Juan Pérez         │    │ • Ana Martínez       │    │ • Lucía Torres   │
+│ • Carlos López       │    │ • Pedro García       │    │ • Miguel Silva   │
+└──────────────────────┘    └──────────────────────┘    └──────────────────┘
+         │                           │                           │
+         │                           │                           │
+         └───────────────────────────┴───────────────────────────┘
+                                     │
+                                     ▼
+                          ┌──────────────────────┐
+                          │   👥 RR.HH.          │
+                          │   María González     │
+                          │   VE TODAS           │
+                          └──────────────────────┘
+
+
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                         FLUJO DE INFORMACIÓN                               ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+    Empleado                Jefe                 Sistema
+    ────────               ─────                ────────
+       │                     │                      │
+       │ Crea solicitud      │                      │
+       ├────────────────────────────────────────►   │
+       │                     │                      │
+       │                     │  Ve nueva solicitud  │
+       │                     ◄──────────────────────┤
+       │                     │                      │
+       │                     │ Aprueba/Rechaza     │
+       │                     ├─────────────────────►│
+       │                     │                      │
+       │ Ve actualización    │                      │
+       ◄────────────────────────────────────────────┤
+       │                     │                      │
+       │ Accede a documento  │                      │
+       │ o motivo rechazo    │                      │
+       ├────────────────────────────────────────►   │
+       │                     │                      │
+       ◄────────────────────────────────────────────┤
+       │                     │                      │
+
+
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                             PUNTOS CLAVE                                   ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+    ✅ Sincronización inmediata entre roles
+    ✅ Filtros automáticos por departamento
+    ✅ Documentos oficiales generados automáticamente
+    ✅ Motivos de rechazo obligatorios y visibles
+    ✅ Historial completo de cada solicitud
+    ✅ Interfaz intuitiva con iconos y colores
+    ✅ Validaciones en cada paso
+    ✅ Feedback visual constante
+
+
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                         LISTO PARA PRESENTACIÓN                            ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+```
+
